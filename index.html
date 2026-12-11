@@ -5,6 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mugheera Saleem | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <style>
         /* ===== GLOBAL ===== */
@@ -1268,6 +1272,616 @@
             box-shadow: 0 0 10px #00ffff22;
             display: none;
         }
+
+        /* ===== MODERN REFRESH (overrides the rules above) ===== */
+
+        :root {
+            --accent: #00e5e5;
+            --accent-soft: rgba(0, 229, 229, 0.12);
+            --border: rgba(255, 255, 255, 0.08);
+            --surface: #141414;
+            --text: #d9d9d9;
+            --muted: #a3a3a3;
+        }
+
+        body {
+            font-family: "Inter", Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navbar: quieter links, highlight for the section in view */
+        nav {
+            background: rgba(13, 13, 13, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: none;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav ul li a {
+            color: #cfd8d8;
+            font-weight: 500;
+            font-size: 15px;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .nav-toggle {
+            display: none;
+        }
+
+        /* Headings: no neon glow */
+        section h2,
+        .skills-float h3 {
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 30px;
+            letter-spacing: -0.5px;
+            text-shadow: none;
+        }
+
+        section h2::after {
+            content: "";
+            display: block;
+            width: 40px;
+            height: 3px;
+            margin-top: 10px;
+            border-radius: 2px;
+            background: var(--accent);
+        }
+
+        /* Section dividers: a thin line instead of a glowing dashed bar */
+        section::after,
+        .skills-float::before {
+            border-bottom: 1px solid var(--border) !important;
+            box-shadow: none !important;
+            width: 100% !important;
+        }
+
+        /* Cards: subtle border, gentle hover */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: none;
+            border-radius: 12px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .content-main .card:hover {
+            border-color: rgba(0, 229, 229, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .card h3 {
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.2px;
+        }
+
+        .card p,
+        .card ul {
+            color: var(--muted);
+        }
+
+        .card li strong,
+        .card p strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .skills-float,
+        .skills-float .skills-card {
+            box-shadow: none !important;
+            border: 1px solid var(--border);
+        }
+
+        .experience-duration,
+        .study-duration {
+            font-size: 15px;
+            color: var(--muted);
+        }
+
+        .experience-location,
+        .study-location {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .profile-pic {
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 0 6px var(--accent-soft);
+        }
+
+        .project-modal .modal-content,
+        .contact-modal .modal-content {
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            border-color: var(--border);
+        }
+
+        /* Tool and skill tags */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0 4px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 500;
+            line-height: 1.6;
+            color: #bff7f7;
+            background: var(--accent-soft);
+            border: 1px solid rgba(0, 229, 229, 0.25);
+            white-space: nowrap;
+        }
+
+        .skills-float .tags {
+            margin: 0 0 4px;
+        }
+
+        /* Social links in the hero */
+        .social-links {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 229, 229, 0.5);
+            color: var(--accent);
+            transition: 0.2s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            color: #001414;
+        }
+
+        /* Keep the hero buttons above the headline so they stay clickable */
+        .hero-right {
+            position: relative;
+            z-index: 2;
+        }
+
+        .intro-subtext {
+            font-size: 24px;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        @media (min-width: 1401px) {
+            .hero-actions {
+                grid-row: 3;
+            }
+
+            /* Stop the headline before it reaches the button column */
+            .intro-subtext {
+                padding-right: 260px;
+            }
+        }
+
+        @media (max-width: 1400px) {
+            .intro-subtext {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .intro-subtext {
+                font-size: 16px;
+            }
+        }
+
+        /* Key metrics strip */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .metric {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .metric-value {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--accent);
+            line-height: 1.1;
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        a.metric {
+            text-decoration: none;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        a.metric:hover,
+        a.metric:focus-visible {
+            border-color: rgba(0, 229, 229, 0.5);
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        .metric-project {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        a.metric:hover .metric-project {
+            color: var(--accent);
+        }
+
+        /* Land below the fixed navbar and briefly highlight the linked project */
+        [id^="project-"] {
+            scroll-margin-top: 90px;
+        }
+
+        .card:target {
+            animation: target-flash 2s ease;
+        }
+
+        @keyframes target-flash {
+
+            0%,
+            40% {
+                border-color: var(--accent);
+                box-shadow: 0 0 0 3px var(--accent-soft);
+            }
+
+            100% {
+                border-color: var(--border);
+                box-shadow: none;
+            }
+        }
+
+        /* Typing cursor: hug the end of the text */
+        .typing-text,
+        .intro-text .typing-text {
+            width: auto !important;
+            max-width: 100%;
+            padding-right: 3px;
+        }
+
+        /* Experience timeline */
+        #experience .card {
+            position: relative;
+            margin-left: 30px;
+        }
+
+        #experience .card::before {
+            content: "";
+            position: absolute;
+            left: -31px;
+            top: 26px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #0d0d0d;
+            border: 2px solid var(--accent);
+        }
+
+        #experience .card:first-of-type::before {
+            background: var(--accent);
+            box-shadow: 0 0 0 5px var(--accent-soft);
+        }
+
+        #experience .card::after {
+            content: "";
+            position: absolute;
+            left: -24px;
+            top: 42px;
+            bottom: -48px;
+            width: 2px;
+            background: rgba(0, 229, 229, 0.25);
+        }
+
+        #experience .card:last-of-type::after {
+            display: none;
+        }
+
+        /* Name scales with the screen so it never runs off the edge */
+        .intro-text {
+            font-size: clamp(22px, 5.2vw, 60px);
+        }
+
+        @media (max-width: 1400px) {
+            .intro-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .intro-text {
+                justify-content: center;
+                max-width: 100%;
+            }
+        }
+
+        /* Tablet and phone: menu button instead of a row of nine links */
+        @media (max-width: 900px) {
+            .metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .metric-value {
+                font-size: 24px;
+            }
+
+            #experience .card {
+                margin-left: 22px;
+            }
+
+            #experience .card::before {
+                left: -25px;
+            }
+
+            #experience .card::after {
+                left: -18px;
+            }
+
+            nav {
+                padding: 10px 16px;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-end;
+            }
+
+            .nav-toggle {
+                display: inline-flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: 5px;
+                width: 40px;
+                height: 36px;
+                padding: 0 8px;
+                background: transparent;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                cursor: pointer;
+            }
+
+            .nav-toggle span {
+                display: block;
+                height: 2px;
+                background: #ffffff;
+                border-radius: 1px;
+                transition: 0.2s;
+            }
+
+            nav.open .nav-toggle span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            nav.open .nav-toggle span:nth-child(2) {
+                opacity: 0;
+            }
+
+            nav.open .nav-toggle span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+
+            nav ul {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding-top: 8px;
+            }
+
+            nav.open ul {
+                display: flex;
+            }
+
+            nav ul li {
+                margin: 0;
+            }
+
+            nav ul li a {
+                display: block;
+                font-size: 16px;
+                padding: 10px 4px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            nav ul li a.active {
+                border-bottom-color: var(--border);
+            }
+        }
+
+        /* Metric cards: keep the project line pinned to the bottom so dividers align */
+        .metric-project {
+            margin-top: auto;
+            line-height: 1.4;
+        }
+
+        .metric-label {
+            margin-bottom: 8px;
+        }
+
+        /* Skills sidebar: one border, not two */
+        .skills-float .skills-card {
+            border: none;
+        }
+
+        @media (max-width: 1400px) {
+            .skills-float {
+                border: none;
+            }
+
+            .skills-float h3::after {
+                content: "";
+                display: block;
+                width: 40px;
+                height: 3px;
+                margin-top: 10px;
+                border-radius: 2px;
+                background: var(--accent);
+            }
+
+            .skills-float .skills-card {
+                border: 1px solid var(--border);
+            }
+        }
+
+        /* Company / institution line under each job title */
+        .experience-meta+p {
+            color: #e6e6e6;
+            font-weight: 600;
+        }
+
+        /* Small phones */
+        @media (max-width: 600px) {
+            .intro-text {
+                font-size: 22px;
+                letter-spacing: 0.5px;
+                flex-wrap: nowrap;
+                justify-content: center;
+                justify-self: stretch;
+                width: 100%;
+                overflow: visible;
+            }
+
+            .intro-subtext {
+                font-size: 15px;
+                letter-spacing: 0;
+            }
+
+            .card {
+                padding: 16px;
+            }
+
+            .card ul {
+                margin-left: 0;
+                padding-left: 18px;
+            }
+
+            .card ul ul {
+                padding-left: 16px;
+            }
+
+            /* Stack title above dates instead of squeezing them side by side */
+            .experience-header,
+            .study-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+            }
+
+            .experience-meta,
+            .study-meta {
+                justify-content: flex-start;
+                margin-top: 0;
+            }
+
+            .experience-duration,
+            .study-duration {
+                font-size: 14px;
+            }
+
+            .card h3 {
+                font-size: 17px;
+            }
+
+            .metric {
+                padding: 14px 12px;
+            }
+
+            .metric-value {
+                font-size: 22px;
+            }
+
+            .metric-label,
+            .metric-project {
+                font-size: 12px;
+            }
+
+            .metric-project {
+                min-height: 2.8em;
+            }
+
+            /* Certification logos: no empty 160px block above the title */
+            .cert-logos {
+                flex: 0 0 auto;
+                justify-content: flex-start;
+            }
+
+            .cert-logos .cert-logo:only-child {
+                margin-left: 0;
+            }
+
+            .certification-card {
+                gap: 12px;
+            }
+
+            #experience .card {
+                margin-left: 18px;
+            }
+
+            #experience .card::before {
+                left: -24px;
+                width: 10px;
+                height: 10px;
+            }
+
+            #experience .card::after {
+                left: -19px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .hi,
+            .typing-text {
+                animation: none;
+                clip-path: none;
+            }
+
+            .content-main .card:hover {
+                transform: none;
+            }
+        }
     </style>
 
 </head>
@@ -1277,7 +1891,9 @@
     <!-- NAVBAR -->
 
     <nav>
-        <ul>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"
+            aria-label="Open menu"><span></span><span></span><span></span></button>
+        <ul id="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#study">Study</a></li>
             <li><a href="#experience">Experience</a></li>
@@ -1309,10 +1925,27 @@
             </a>
 
             <a href="Mugheera_CV.pdf" class="cv-button" download>Download CV</a>
+            <div class="hero-actions">
             <a href="#contact-modal" class="contact-open">Contact Me</a>
+
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/mugheera-saleem-3842731a2/" target="_blank" rel="noopener"
+                    aria-label="LinkedIn profile" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">
+                        <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+                    </svg>
+                </a>
+                <a href="https://github.com/MugheeraSaleem" target="_blank" rel="noopener" aria-label="GitHub profile"
+                    title="GitHub">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">
+                        <path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3z" />
+                    </svg>
+                </a>
+            </div>
+            </div>
         </div>
 
-        <div class="intro-subtext">ML | NLP | Computer Vision | LLMs</div>
+        <div class="intro-subtext">Machine Learning Engineer | LLM Agents | Computer Vision | MLOps</div>
 
     </div>
 
@@ -1321,17 +1954,56 @@
             <h3>Skills & Tools</h3>
             <div class="card skills-card">
                 <h4>Programming & Scripting</h4>
-                <p>Python, Flutter, Kotlin, C++, Arduino</p>
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Flutter</span>
+                    <span class="tag">Kotlin</span>
+                    <span class="tag">C++</span>
+                    <span class="tag">Arduino</span>
+                </div>
                 <h4>AI/ML Frameworks & Techniques</h4>
-                <p>PyTorch, TensorFlow, OpenCV, Scikit-learn, LLMs, Hugging Face, LangChain, Feature Engineering, Data
-                    Management</p>
+                <div class="tags">
+                    <span class="tag">PyTorch</span>
+                    <span class="tag">TensorFlow</span>
+                    <span class="tag">OpenCV</span>
+                    <span class="tag">Scikit-learn</span>
+                    <span class="tag">LLMs</span>
+                    <span class="tag">Hugging Face</span>
+                    <span class="tag">LangChain</span>
+                    <span class="tag">Feature Engineering</span>
+                    <span class="tag">Data Management</span>
+                </div>
                 <h4>Computer Vision & NLP</h4>
-                <p>Real-time CV Pipelines, YOLO, Edge AI, Ollama, LoRA, LLM pretraining, LLM finetuning, Tokenizer
-                    training, RAG pipelines, Adaptive Hardware Integration</p>
+                <div class="tags">
+                    <span class="tag">Real-time CV Pipelines</span>
+                    <span class="tag">YOLO</span>
+                    <span class="tag">Edge AI</span>
+                    <span class="tag">Ollama</span>
+                    <span class="tag">LoRA</span>
+                    <span class="tag">LLM pretraining</span>
+                    <span class="tag">LLM finetuning</span>
+                    <span class="tag">Tokenizer training</span>
+                    <span class="tag">RAG pipelines</span>
+                    <span class="tag">Adaptive Hardware Integration</span>
+                </div>
                 <h4>DevOps, Deployment & Version Control</h4>
-                <p>GCP, Decker, Kubernetes, GKE, Kubeflow, FastAPI, Firebase, Git, GitHub</p>
+                <div class="tags">
+                    <span class="tag">GCP</span>
+                    <span class="tag">Docker</span>
+                    <span class="tag">Kubernetes</span>
+                    <span class="tag">GKE</span>
+                    <span class="tag">Kubeflow</span>
+                    <span class="tag">FastAPI</span>
+                    <span class="tag">Firebase</span>
+                    <span class="tag">Git</span>
+                    <span class="tag">GitHub</span>
+                </div>
                 <h4>Research & Documentation</h4>
-                <p>Literature Review, Experiment Design, Technical Writing</p>
+                <div class="tags">
+                    <span class="tag">Literature Review</span>
+                    <span class="tag">Experiment Design</span>
+                    <span class="tag">Technical Writing</span>
+                </div>
             </div>
         </aside>
 
@@ -1339,23 +2011,46 @@
             <section id="about">
                 <h2>About</h2>
 
+                <div class="metrics" aria-label="Key results">
+                    <a class="metric" href="#project-payer">
+                        <span class="metric-value">$68.4M</span>
+                        <span class="metric-label">denied claims flagged in a sealed backtest (AUC 0.82)</span>
+                        <span class="metric-project">Claim Denial Engine &rarr;</span>
+                    </a>
+                    <a class="metric" href="#project-surveillance">
+                        <span class="metric-value">100+</span>
+                        <span class="metric-label">cameras on one GPU; monitoring staff cut from 50 to 5</span>
+                        <span class="metric-project">Surveillance Platform &rarr;</span>
+                    </a>
+                    <a class="metric" href="#project-rack">
+                        <span class="metric-value">2 mm</span>
+                        <span class="metric-label">3D measurement precision at 0.1 s per frame on Jetson</span>
+                        <span class="metric-project">Rack Dimensioning &rarr;</span>
+                    </a>
+                    <a class="metric" href="#project-adanet">
+                        <span class="metric-value">20&times;</span>
+                        <span class="metric-label">less compute than comparable segmentation models</span>
+                        <span class="metric-project">AdaNet (MS thesis) &rarr;</span>
+                    </a>
+                </div>
+
                 <div class="card">
                     <p>
-                        Machine Learning Engineer with strong industry and research experience in building, training,
-                        and
-                        deploying production-ready ML systems. Specialized in Computer Vision, LLMs, and agentic AI,
-                        with
-                        hands-on
-                        experience in tool calling, RAG-based agents, and fine-tuning language models. Proven ability to
-                        design
-                        models from scratch
-                        and deploy scalable pipelines using Kubeflow, KServe, Docker, and GCP. Experienced in delivering
-                        end
-                        to
-                        end ML
-                        solutions, from data processing and experimentation to cloud deployment and integration into
-                        real-world
-                        applications.
+                        Machine Learning Engineer with 4+ years of experience shipping production ML across LLM agents,
+                        computer vision and healthcare predictive modeling. At Siparadigm I built a claim-denial
+                        prediction system that covers 69 insurers and 8 years of claims data. It reached an AUC of 0.82
+                        and flagged $68.4M in denied claims in a sealed out-of-year backtest.
+                    </p>
+                    <p>
+                        Before that I built multi-agent LLM backends with LangGraph and FastAPI, a real-time
+                        surveillance platform that serves 100+ cameras from a central NVIDIA L40S and cut monitoring
+                        staff from 50 to 5, and a 3D measurement system on NVIDIA Jetson with 2 mm precision and 0.1 s
+                        inference. My MS thesis model, AdaNet, matches state-of-the-art segmentation accuracy with up
+                        to 20&times; less compute.
+                    </p>
+                    <p>
+                        I own the full lifecycle, from data and modeling to evaluation and deployment on GCP and
+                        Kubernetes. MS in Robotics &amp; Intelligent Machines from NUST (GPA 3.75/4.0).
                     </p>
                 </div>
 
@@ -1418,20 +2113,63 @@
             <section id="experience">
                 <h2>Experience</h2>
 
+
                 <div class="card">
                     <div class="experience-header">
-                        <h3>NLP Engineer</h3>
-                        <span class="experience-duration">Aug 2025 - Present</span>
+                        <h3>AI Developer</h3>
+                        <span class="experience-duration">Mar 2026 - Present</span>
+                    </div>
+                    <div class="experience-meta">
+                        <span class="experience-location">Islamabad, Pakistan</span>
+                    </div>
+                    <p>Siparadigm</p>
+                    <ul>
+                        <li>Built a payer rule-mining engine for healthcare Revenue Cycle Management (RCM) covering 69
+                            insurers and 8 years of ERA claims; in a sealed out-of-year backtest it correctly flagged
+                            <strong>$68.4M</strong> in denied claims.</li>
+                        <li>Engineered 28 charge-line features from 550,000+ billing records and trained a
+                            gradient-boosted denial-probability model (<strong>AUC 0.82</strong>) over $329M+ in billed
+                            claims.</li>
+                        <li>Designed a sealed-replay validation framework that locks predictions before outcomes are
+                            observed, giving an unbiased out-of-year performance benchmark.</li>
+                        <li>Built a biller-facing UI that shows claim acceptance probability alongside historical
+                            precedents for similar charge lines at each insurer.</li>
+                        <li><strong>Key Projects</strong>
+                            <ul>
+                                <li>Payer Rule Mining &amp; Claim Denial Prediction Engine</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="experience-header">
+                        <h3>AI/ML Engineer</h3>
+                        <span class="experience-duration">Sep 2025 - Feb 2026</span>
                     </div>
                     <div class="experience-meta">
                         <span class="experience-location">Lahore, Pakistan</span>
                     </div>
-                    <p>Devaxius (Self Employed)</p>
+                    <p>Cybernef Technologies</p>
                     <ul>
-                        <li>Developing a local LLM enabled mobile application with RAG capabilities running locally on
-                            mobile
-                            devices
-                            without the Internet, introducing privacy and safety for users.</li>
+                        <li>Built multi-agent LLM backends with LangGraph and FastAPI, including a project-management
+                            system that automates planning, ticket assignment and repository monitoring, integrated
+                            into a web app.</li>
+                        <li>Developed a multi-agent property-insurance advisor that estimates premiums from customer and
+                            property data, using tool calling, Pydantic structured outputs, validation and guardrails.</li>
+                        <li>Built a multimodal video-moderation service (NSFW classifier, PaddleOCR, whisper.cpp, Qwen
+                            via llama.cpp) that flags explicit visual, audio and on-screen text content and generates
+                            moderation reports.</li>
+                        <li>Built a one-shot voice-cloning text-to-speech service with Whisper and XTTS-v2, served
+                            through FastAPI.</li>
+                        <li><strong>Key Projects</strong>
+                            <ul>
+                                <li>Multi-Agent Project Management System</li>
+                                <li>Multi-Agent Insurance Quote Advisor</li>
+                                <li>Multimodal Video Moderation System</li>
+                                <li>Text-to-Speech Voice Cloning App</li>
+                            </ul>
+                        </li>
                     </ul>
                 </div>
 
@@ -1445,19 +2183,22 @@
                     </div>
                     <p>School of Mechanical & Manufacturing Engineering (SMME), NUST</p>
                     <ul>
-                        <li>Surveyed multiple diseased sugarcane, wheat & rice fields to collect multispectral aerial
-                            imagery
-                            through UAVs.
-                            Data was subsequently cleaned and prepared by creating orthomosaics using QGIS, Pix4D and
-                            python
-                            code.</li>
-                        <li>Data labeling was performed for semantic segmentation of diseased/pest infected regions in
-                            the
-                            fields.</li>
-                        <li>Multiple semantic segmentation models like UNet, Deeplabv3, SegFormer, Mask2Former, BiSeNet,
-                            FastSCNN were
-                            trained on the labeled data to do a comparative study and best performing model was
-                            reported.</li>
+                        <li>Led an HEC-funded UAV remote-sensing project for crop-disease detection: multispectral
+                            processing in Pix4D/QGIS and benchmarking of 4 segmentation models (DeepLabv3, UNet,
+                            SegFormer, Mask2Former).</li>
+                        <li>Contributed to a real-time surveillance platform (ANPR, face recognition, CNIC OCR, traffic
+                            compliance, crowd alerts) running on a central NVIDIA L40S with TensorRT/DeepStream for
+                            <strong>100+ cameras</strong>; reduced monitoring staff from <strong>50 to 5</strong>.</li>
+                        <li>Deployed a rack classification and 3D dimensioning pipeline (YOLO11, Depth Anything v2,
+                            3&times; Intel RealSense D457) on NVIDIA Jetson Orin: <strong>2 mm precision</strong>,
+                            <strong>0.1 s inference</strong>, <strong>75% lower compute</strong>.</li>
+                        <li><strong>Key Projects</strong>
+                            <ul>
+                                <li>UAV Precision Agriculture</li>
+                                <li>AI Surveillance Platform (ANPR, Face Recognition, CNIC OCR)</li>
+                                <li>Industrial Rack Dimensioning System</li>
+                            </ul>
+                        </li>
                     </ul>
                 </div>
 
@@ -1472,22 +2213,32 @@
                     </div>
                     <p>Parbat</p>
                     <ul>
-                        <li>Developed a chatbot with tool use and RAG capabilities for retrieving company documents to
-                            provide
-                            better
-                            customer support. The chatbot also provided recommendations through the chat to the users.
-                            The
-                            chatbot was
-                            deployed on cloud and integrated in the mobile app through the generated API.</li>
-                        <li>Developed and trained a collaborative filtering based product recommendation model using
-                            customer
-                            interaction
-                            data collected in the database. The model was deployed on cloud and customer’s UI was fed
-                            with
-                            recommendations by calling the endpoint of the model.</li>
+                        <li>Built cloud-deployed AI services using LLMs, RAG, Firebase, GCP, and KServe.</li>
+                        <li>Developed recommendation systems and production REST APIs.</li>
+                        <li><strong>Key Projects</strong>
+                            <ul>
+                                <li>RAG Customer Support Chatbot</li>
+                                <li>Product Recommendation System</li>
+                            </ul>
+                        </li>
                     </ul>
                 </div>
 
+
+                <div class="card">
+                    <div class="experience-header">
+                        <h3>Teaching Assistant (Part-time)</h3>
+                        <span class="experience-duration">Sep 2023 - Jan 2024</span>
+                    </div>
+                    <div class="experience-meta">
+                        <span class="experience-location">Islamabad, Pakistan</span>
+                    </div>
+                    <p>School of Mechanical & Manufacturing Engineering (SMME), NUST</p>
+                    <ul>
+                        <li>Assisted the professor with graduate Deep Learning courses, assignments, projects, and
+                            examinations.</li>
+                    </ul>
+                </div>
 
                 <div class="card">
                     <div class="experience-header">
@@ -1499,64 +2250,37 @@
                     </div>
                     <p>Aerial Robotics Lab, SINES, NUST</p>
                     <ul>
-                        <li>Developed a pipeline for retrieving camera feeds from a portable throwable surveillance
-                            device that
-                            was designed
-                            and developed inhouse. The frames were obtained near real-time on a specific computer with
-                            the
-                            developed
-                            application installed on it and connected to the local network.</li>
-                        <li>The collected frames were then stitched to create a photosphere for a panoramic view. The
-                            panorama
-                            image was
-                            passed through a computer vision model for human pose estimation. All the frames were saved
-                            in the
-                            backend for
-                            later playback.</li>
-                        <li>The project was aimed at armed forces and rescue workers for improved situational awareness
-                            across
-                            obstacles and
-                            inside compounds.</li>
+                        <li>Developed perception software for portable surveillance systems.</li>
+                        <li>Built computer vision pipelines for panoramic scene reconstruction.</li>
+                        <li>AI pipeline for human detection and pose estimation.</li>
+                        <li><strong>Key Projects</strong>
+                            <ul>
+                                <li>Throwable Surveillance Camera Device.</li>
+                            </ul>
+                        </li>
                     </ul>
                 </div>
 
 
-                <div class="card">
-                    <div class="experience-header">
-                        <h3>Teaching Assistant</h3>
-                        <span class="experience-duration">Sep 2023 - Jan 2024</span>
-                    </div>
-                    <div class="experience-meta">
-                        <span class="experience-location">Islamabad, Pakistan</span>
-                    </div>
-                    <p>School of Mechanical & Manufacturing Engineering (SMME), NUST</p>
-                    <ul>
-                        <li>Teaching Assistant for the subject of Deep Learning in (Robotics & AI Department) School of
-                            Mechanical and
-                            Manufacturing Engineering (SMME). Helping prepare quizzes, assignments, projects, and exams
-                            and
-                            helping the
-                            supervisor with grading.</li>
-                    </ul>
-                </div>
-
+                
 
                 <div class="card">
                     <div class="experience-header">
                         <h3>Mobile App Developer (Flutter)</h3>
-                        <span class="experience-duration">Sep 2023 - Jan 2024</span>
+                        <span class="experience-duration">Oct 2022 - Jan 2023</span>
                     </div>
                     <div class="experience-meta">
                         <span class="experience-location">Islamabad, Pakistan</span>
                     </div>
                     <p>Fazaia Medical College</p>
                     <ul>
-                        <li>Developed and deployed an android mobile application developed in Flutter, for monitoring of
-                            pregnant women
-                            who came to the Gynecology & Obstetrics ward and provide them with diet plans and counseling
-                            videos
-                            and
-                            monitor if they are following the courses.</li>
+                        <li>Built and deployed a prenatal-care mobile app with Firebase authentication, real-time
+                            database, video streaming and user analytics.</li>
+                        <li><strong>Key Projects</strong>
+                            <ul>
+                                <li>Prenatal Care Mobile Application.</li>
+                            </ul>
+                        </li>
                     </ul>
                 </div>
 
@@ -1567,13 +2291,154 @@
             <section id="projects">
                 <h2>Projects</h2>
 
+                <div class="card" id="project-payer">
+                    <div class="projects-header">
+                        <h3>Payer Rule Mining &amp; Claim Denial Prediction Engine (Healthcare RCM)</h3>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Pandas</span>
+                        <span class="tag">Gradient Boosting</span>
+                        <span class="tag">Feature Engineering</span>
+                        <span class="tag">Statistical Modeling</span>
+                    </div>
+                    <ul>
+                        <li>Built a denial-prevention system for medical billing that mines payer rules for 69 insurers
+                            from 8 years of ERA claims data, pairs them with a denial-probability model
+                            (<strong>AUC 0.82</strong>), and surfaces claim acceptance odds through a biller-facing UI;
+                            it flagged <strong>$68.4M</strong> in denied claims in a sealed out-of-year backtest.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="projects-header">
+                        <h3>Multimodal Explicit video moderation system (<a class="study-link"
+                                href="https://github.com/MugheeraSaleem/AI-Explicit-Video-Segment-Detection-API"
+                                target="_blank" rel="noopener">GitHub</a>)</h3>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">LLMs/Qwen (Llama.cpp)</span>
+                        <span class="tag">NSFW model</span>
+                        <span class="tag">whisper.cpp</span>
+                        <span class="tag">PaddleOCR</span>
+                        <span class="tag">FFmpeg</span>
+                        <span class="tag">FastAPI</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Git</span>
+                    </div>
+                    <ul>
+                        <li>Developed an AI-powered multi-modal video moderation system using NSFW detection, PaddleOCR,
+                            Whisper,
+                            and Qwen to identify explicit visual, audio and textual content and generate automated
+                            moderation reports.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="projects-header">
+                        <h3>Text to Speech Voice Cloning App (<a class="study-link"
+                                href="https://github.com/MugheeraSaleem/TTS-Voice-AI-App" target="_blank"
+                                rel="noopener">GitHub</a>)</h3>
+                        <button class="project-media-btn" type="button"
+                            data-media="video:media/voice ai demo.mp4:Text-to-Speech voice cloning App Demo">Media</button>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">LLMs</span>
+                        <span class="tag">Whisper</span>
+                        <span class="tag">XTTS-v2</span>
+                        <span class="tag">FFmpeg</span>
+                        <span class="tag">FastAPI</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Git</span>
+                    </div>
+                    <ul>
+                        <li>Developed an AI-powered app that used whisper and XTTS-v2 models to clone a person’s voice
+                            and generate new
+                            text with just one shot training.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="projects-header">
+                        <h3>Multiagent Project Management System Backend using FastAPI (<a class="study-link"
+                                href="https://github.com/MugheeraSaleem/MultiAgent-Project-Management-System"
+                                target="_blank" rel="noopener">GitHub</a>)</h3>
+                        <button class="project-media-btn" type="button"
+                            data-media="video:media/Agentic System Demo.mp4:AI agents based project management App Demo">Media</button>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">LLMs (Llama)</span>
+                        <span class="tag">LangGraph</span>
+                        <span class="tag">Pydantic</span>
+                        <span class="tag">Claude API</span>
+                        <span class="tag">FastAPI</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Git</span>
+                    </div>
+                    <ul>
+                        <li>Developed a FastAPI-based multi-agent system for AI-powered project management, automating
+                            planning, ticket
+                            assignment, repository monitoring, and workflow management. This was then integrated into a
+                            webapp.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="projects-header">
+                        <h3>Multiagent Property Insurance Advisor System (<a class="study-link"
+                                href="https://github.com/MugheeraSaleem/MultiAgent-Insurance-Quote-Advisor"
+                                target="_blank" rel="noopener">GitHub</a>)</h3>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">LLMs (Llama)</span>
+                        <span class="tag">LangGraph</span>
+                        <span class="tag">Pydantic</span>
+                        <span class="tag">Claude API</span>
+                        <span class="tag">FastAPI</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Git</span>
+                    </div>
+                    <ul>
+                        <li>Developed a multi-agent LLM system for insurance premium estimation using customer and
+                            property data,
+                            incorporating tools, validation, guardrails, and premium-related Q&A.</li>
+                    </ul>
+                </div>
+
+                <div class="card" id="project-rack">
+                    <div class="projects-header">
+                        <h3>Industrial Machine Vision - A Multi-Stage Large Industrial Rack Dimensioning System </h3>
+                        <button class="project-media-btn" type="button"
+                            data-media="image:media/rack_a.jpeg:Rack Type A | image:media/rack_b.png:Rack Type B|image:media/rack_a1.jpeg:Rack Type A Measured using the system|image:media/rack_b1.jpeg:Rack Type B Measured using the system|image:media/rack_b2.jpeg:Rack Type B Dimension Measurement (Other angle)|image:media/rack_b3.jpeg:Measured dimensions of Rack Type B">Media</button>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">Intel RealSense D457</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">YOLO11</span>
+                        <span class="tag">DepthAnything v2</span>
+                        <span class="tag">NVIDIA Jetson Orin</span>
+                        <span class="tag">OpenCV</span>
+                    </div>
+                    <ul>
+                        <li>Developed a rack classification and 3D measurement pipeline using YOLO11, Depth Anything v2
+                            and Intel RealSense, deployed on NVIDIA Jetson Orin with 3 simultaneous depth cameras.
+                            Achieved <strong>2 mm</strong> sub-pixel precision, <strong>0.1 s</strong> inference and a
+                            <strong>75%</strong> reduction in computational cost.</li>
+                    </ul>
+                </div>
+
                 <div class="card">
                     <div class="projects-header">
                         <h3>Local LLM enabled Android Application</h3>
                         <button class="project-media-btn" type="button"
                             data-media="video:media/LLM_App_Demo.mp4:Offline Assistant App Demo">Media</button>
                     </div>
-                    <p>Tools: LLMs (Llama), Kotlin, C++, Git</p>
+                    <div class="tags">
+                        <span class="tag">LLMs (Llama)</span>
+                        <span class="tag">Kotlin</span>
+                        <span class="tag">C++</span>
+                        <span class="tag">Git</span>
+                    </div>
                     <ul>
                         <li>Developing an android application with RAG and LLMs running locally on the android device to
                             provide
@@ -1592,7 +2457,17 @@
                     <div class="projects-header">
                         <h3>Chatbot Agent Development for a Retail App</h3>
                     </div>
-                    <p>Tools: LLMs (Llama), Python, Flutter, GCP, Firebase, Docker, Git, k8s, Kubeflow (KServe)</p>
+                    <div class="tags">
+                        <span class="tag">LLMs (Llama)</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Flutter</span>
+                        <span class="tag">GCP</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">Git</span>
+                        <span class="tag">k8s</span>
+                        <span class="tag">Kubeflow (KServe)</span>
+                    </div>
                     <ul>
                         <li>Developed a RAG based chatbot for customers with latest inventory information, product
                             return policy
@@ -1608,7 +2483,17 @@
                     <div class="projects-header">
                         <h3>Product Recommendation System</h3>
                     </div>
-                    <p>Tools: LLMs (Llama), Python, Flutter, GCP, Firebase, Docker, Git, k8s, Kubeflow (KServe)</p>
+                    <div class="tags">
+                        <span class="tag">LLMs (Llama)</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Flutter</span>
+                        <span class="tag">GCP</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">Git</span>
+                        <span class="tag">k8s</span>
+                        <span class="tag">Kubeflow (KServe)</span>
+                    </div>
                     <ul>
                         <li>I also developed a collaborative filtering based product recommendation system for an online
                             retail
@@ -1620,14 +2505,46 @@
                     </ul>
                 </div>
 
+                <div class="card" id="project-surveillance">
+                    <div class="projects-header">
+                        <h3>AI Integrated Surveillance System</h3>
+                        <button class="project-media-btn" type="button"
+                            data-media="video:media/NPR.mp4:ANPR using YOLO and PaddleOCR">Media</button>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">YOLO11</span>
+                        <span class="tag">PaddleOCR</span>
+                        <span class="tag">RetinaFace</span>
+                        <span class="tag">FaceNet</span>
+                        <span class="tag">NVIDIA L40S</span>
+                        <span class="tag">FFmpeg</span>
+                        <span class="tag">TensorRT</span>
+                        <span class="tag">NVIDIA DeepStream</span>
+                    </div>
+                    <ul>
+                        <li>Part of the team that built a real-time AI surveillance platform (ANPR, traffic
+                            compliance, face recognition, CNIC OCR, perimeter monitoring, smart entry and crowd alerts),
+                            running on a central NVIDIA L40S with TensorRT and DeepStream for <strong>100+
+                            cameras</strong>. Deployed at NUST, it reduced monitoring staff from <strong>50 to
+                            5</strong>.</li>
+                    </ul>
+                </div>
 
-                <div class="card">
+
+                <div class="card" id="project-adanet">
                     <div class="projects-header">
                         <h3>Image Segmentation Novel Architecture Development</h3>
                         <button class="project-media-btn" type="button"
                             data-media="image:media/city results.png:Image Segmentation Results on Cityscapes Dataset Samples|image:media/camvid results.png:Image Segmentation Results on CamVid Dataset Samples|image:media/camvid comp.png:AdaNet Comparison mIoU% with Pretrained Deeplabv3|image:media/flops.png:AdaNet FLOPs Reduction During Training">Media</button>
                     </div>
-                    <p>Tools: Computer Vision, Deep Learning, Python, TensorFlow, PyTorch</p>
+                    <div class="tags">
+                        <span class="tag">Computer Vision</span>
+                        <span class="tag">Deep Learning</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">TensorFlow</span>
+                        <span class="tag">PyTorch</span>
+                    </div>
                     <ul>
                         <li>Developed AdaNet, a novel encoder-decoder architecture for semantic segmentation that
                             combines
@@ -1652,7 +2569,13 @@
                         <button class="project-media-btn" type="button"
                             data-media="image:media/ball1.png:Throwable Surveillance Camera Face 1|image:media/ball2.png:Throwable Surveillance Camera Face 2">Media</button>
                     </div>
-                    <p>Tools: Computer Vision, Deep Learning, Arduino, PyInstaller, tkinter</p>
+                    <div class="tags">
+                        <span class="tag">Computer Vision</span>
+                        <span class="tag">Deep Learning</span>
+                        <span class="tag">Arduino</span>
+                        <span class="tag">PyInstaller</span>
+                        <span class="tag">tkinter</span>
+                    </div>
                     <ul>
                         <li>Developed a windows application using PyInstaller for a throwable surveillance camera
                             device. The
@@ -1675,7 +2598,12 @@
                         <button class="project-media-btn" type="button"
                             data-media="image:media/RGB & NDVI samples.png:RGB and NDVI Collected Crop Aerial Images|image:media/sugarcane_results.png:Sugarcane Pest Affected Area Detection Results|image:media/99 field.png:Sugarcane Field#99 RGB Orthomosaic|image:media/Field_99_map.png:Generated Sugarcane Field#99 Pest Affected Area Heat-Map">Media</button>
                     </div>
-                    <p>Tools: Computer Vision, Deep Learning, Pix4D, QGIS</p>
+                    <div class="tags">
+                        <span class="tag">Computer Vision</span>
+                        <span class="tag">Deep Learning</span>
+                        <span class="tag">Pix4D</span>
+                        <span class="tag">QGIS</span>
+                    </div>
                     <ul>
                         <li>Led a remote sensing and perception project for UAV-based crop monitoring using
                             multispectral
@@ -1697,7 +2625,14 @@
                         <button class="project-media-btn" type="button"
                             data-media="video:media/MUMS_App_Demo.mp4:MUMS App Demo|video:media/MUMS_App_Diet_Chart_Implementation.mp4:MUMS App Diet Chart Implementation|image:media/MUMS_login.png:MUMS App Login Screen|image:media/MUMS_dashboard.png:MUMS App Dashboard Screen|image:media/MUMS_activity.png:MUMS App Activity Screen|image:media/MUMS_playlist.png:MUMS App Playlist Screen|image:media/MUMS_playlist2.png:MUMS App 2nd Playlist Screen">Media</button>
                     </div>
-                    <p>Tools: Flutter, Android Application Development, Firebase, GCP, Android Studio, Git</p>
+                    <div class="tags">
+                        <span class="tag">Flutter</span>
+                        <span class="tag">Android Application Development</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag">GCP</span>
+                        <span class="tag">Android Studio</span>
+                        <span class="tag">Git</span>
+                    </div>
                     <ul>
                         <li>I developed a mobile app with user auth and profiles, real-time database and data logging
                             for user
@@ -2354,6 +3289,34 @@
         };
         updateViewportIndicator();
         window.addEventListener("resize", updateViewportIndicator);
+
+        // Mobile menu
+        const navEl = document.querySelector("nav");
+        const navToggle = navEl.querySelector(".nav-toggle");
+        const setNavOpen = (open) => {
+            navEl.classList.toggle("open", open);
+            navToggle.setAttribute("aria-expanded", String(open));
+            navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        };
+        navToggle.addEventListener("click", () => setNavOpen(!navEl.classList.contains("open")));
+        navEl.querySelectorAll("ul a").forEach((a) => a.addEventListener("click", () => setNavOpen(false)));
+
+        // Highlight the navbar link of the section in view
+        const navLinks = new Map(
+            [...navEl.querySelectorAll('ul a[href^="#"]')].map((a) => [a.getAttribute("href").slice(1), a])
+        );
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                navLinks.forEach((a) => a.classList.remove("active"));
+                const link = navLinks.get(entry.target.id);
+                if (link) link.classList.add("active");
+            });
+        }, { rootMargin: "-45% 0px -50% 0px" });
+        navLinks.forEach((_, id) => {
+            const section = document.getElementById(id);
+            if (section) sectionObserver.observe(section);
+        });
     </script>
 
 </body>
